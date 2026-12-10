@@ -14,6 +14,7 @@ On a working Tahoe runtime with GPU acceleration, open **Settings > macOS 27 > B
 - Progress is saved: after WSM closes or Windows restarts, the build resumes from its saved stage.
 - WSM keeps the runtime awake and postpones compaction and WSM updates while the build is active.
 - After completion, macOS 27 boots by default without a boot picker. Automatic sign-in, SSH, iMessage and FaceTime are retained, with Metal GPU acceleration enabled.
+- Each start of macOS 27 includes a slower first sign-in: about 9 minutes on an SSD and up to about 30 on a hard disk. WSM waits for it instead of restarting macOS, and Mac apps become available once the desktop is up. **Settings > Runtime** shows the running version, such as **macOS 27.2**.
 - Once you have checked macOS 27, **Remove macOS 26** can reclaim Tahoe's space. Recovery is retained for repairs.
 
 **Requirements:** a working macOS Tahoe runtime with GPU acceleration and about **100 GB of free space**. This workflow is experimental and has been fully tested on one NVIDIA-equipped PC; results on other hardware may differ.

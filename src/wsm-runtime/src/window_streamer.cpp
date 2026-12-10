@@ -30,8 +30,19 @@
 #include <cstdlib>
 #include <cctype>
 #include <set>
+#include <iterator>
 
 namespace wsm::runtime {
+
+namespace {
+// The runtime starts macOS 27 (the macOS 27 build or Settings' check wrote macos27.json saying so).
+bool macos27_runtime_at(const std::string& root) {
+    std::ifstream f(root + "\\runtime\\config\\macos27.json", std::ios::binary);
+    std::string text((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+    return text.find("\"macos27\":true") != std::string::npos;
+}
+}
+
 
 namespace {
 
@@ -756,7 +767,11 @@ void WindowStreamer::watch_loop() {
             // slow boot (USB drive, load 100+) kept it at the login window for ~50 s once.
             // An emulated runtime (arm64 PCs, TCG) takes several minutes to get there: restarting
             // it at 2 minutes started its boot over (measured: still at loginwindow at 120 s).
-            static const long login_limit = wsm::core::runtime_emulated() ? 600 : 120;
+            // macOS 27 signs in by itself too, but its first sign-in after a boot runs under Liberator's
+            // translator: ~9 minutes on an SSD, ~27 on a hard disk. Restarting it at 2 minutes started
+            // the boot over and over, so it never reached the desktop.
+            static const long base_limit = wsm::core::runtime_emulated() ? 600 : 120;
+            const long login_limit = macos27_runtime_at(root_) ? 1800 : base_limit;
             if (age >= login_limit && (last_login_reboot == 0 || now_ms() - last_login_reboot > 600000)) {
                 last_login_reboot = now_ms();
                 std::ofstream(root_ + "\\logs\\window-stream.log", std::ios::app)

@@ -878,6 +878,11 @@ async function checkMacos27() {
   if (!s) return;
   const row = $("macos26-row"), note = $("macos26-note"), btn = $("remove-macos26");
   const last = s.last;
+  if (last && last.version) {
+    // "macOS Tahoe 26.7"; macOS 27 has no name in its own files yet, so its number alone.
+    const name = /^26\./.test(last.version) ? "macOS Tahoe" : "macOS";
+    $("rt-version").textContent = `${name} ${last.version}`;
+  }
   if (s.busy) {
     row.hidden = !(last && last.macos27);
     if (s.phase === "removing") { row.hidden = false; note.textContent = "Removing macOS 26… This takes a few minutes."; btn.disabled = true; }
