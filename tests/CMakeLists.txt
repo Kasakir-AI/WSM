@@ -31,6 +31,10 @@ add_executable(wsm_runtime_storage_tests wsm_runtime_storage_tests.cpp)
 target_link_libraries(wsm_runtime_storage_tests PRIVATE wsm-appman)
 add_test(NAME wsm_runtime_storage_tests COMMAND wsm_runtime_storage_tests)
 
+add_executable(wsm_macos27_tests wsm_macos27_tests.cpp)
+target_include_directories(wsm_macos27_tests PRIVATE ../src/wsm-runtime/include)
+add_test(NAME wsm_macos27_tests COMMAND wsm_macos27_tests)
+
 find_program(WSM_TEST_BASH NAMES bash PATHS "${PROJECT_SOURCE_DIR}/toolchains/msys64/usr/bin" NO_DEFAULT_PATH)
 if(WSM_TEST_BASH)
     add_executable(wsm_recovery_script_tests wsm_recovery_script_tests.cpp)
@@ -40,3 +44,7 @@ if(WSM_TEST_BASH)
         "${CMAKE_CURRENT_SOURCE_DIR}/wsm-stage-installer-tests.sh"
         "${PROJECT_SOURCE_DIR}/src/wsm-guest/provision/wsm-stage-installer.sh")
 endif()
+
+add_executable(wsm_graphics_fallback_tests wsm_graphics_fallback_tests.cpp)
+target_include_directories(wsm_graphics_fallback_tests PRIVATE ../src/wsm-runtime/include)
+add_test(NAME wsm_graphics_fallback_tests COMMAND wsm_graphics_fallback_tests)

@@ -1,17 +1,17 @@
 <p align="center"><img src="assets/branding/wsm-icon.png" width="128" alt="WSM icon"></p>
 <h1 align="center">WSM</h1>
 <p align="center"><strong>Windows Subsystem for macOS</strong><br>Like WSL — but for macOS apps.</p>
-<p align="center"><img src="assets/branding/release-badge.svg" alt="Release 0.2.6"> <img src="assets/branding/platform-badge.svg" alt="Windows x64 and Windows on ARM64"> <img src="assets/branding/runtime-badge.svg" alt="macOS Tahoe"></p>
+<p align="center"><img src="assets/branding/release-badge.svg" alt="Release 0.2.7"> <img src="assets/branding/platform-badge.svg" alt="Windows x64 and Windows on ARM64"> <img src="assets/branding/runtime-badge.svg" alt="macOS Tahoe"></p>
 
 WSM brings macOS applications to your Windows desktop. Inspired by the convenience of WSL, it manages a virtualized macOS runtime in the background and presents supported apps in their own windows alongside your Windows applications.
 
 After setup, add an app through the WSM library or open a supported Mac installer from File Explorer. WSM integrates app windows with the Windows taskbar, offers Start menu and desktop shortcuts, and provides shared clipboard and Windows drive access. The runtime can pause when idle and resume when needed.
 
-> **Still in development — for users and media:** WSM is not yet fully stable or a finished product. Version 0.2.6 improves responsiveness with approximately 60 fps app streaming and roughly 30 ms input-to-picture response in development measurements. It adds AMD and Windows-on-ARM support paths and regular iOS Simulator support. Hardware and application compatibility still vary; physical AMD/ARM64 validation remains limited, and software emulation on ARM64 is substantially slower.
+> **Still in development — for users and media:** WSM is not yet fully stable or a finished product. Version 0.2.7 adds an experimental macOS 27 build, iPhones and iPads that connect to macOS by themselves, and fixes for setup stopping at 42 %, WSM not starting on Windows on ARM and black windows on AMD graphics. Version 0.2.6 improved responsiveness with approximately 60 fps app streaming and roughly 30 ms input-to-picture response in development measurements. It adds AMD and Windows-on-ARM support paths and regular iOS Simulator support. Hardware and application compatibility still vary; physical AMD/ARM64 validation remains limited, and software emulation on ARM64 is substantially slower.
 
 Please search existing [issues](https://github.com/mxhm11cr/WSM/issues) before opening a new one. Add useful details and diagnostics to an existing report when it matches your problem, rather than posting duplicates or repeated requests for updates. This project is still at the beginning: we need time to investigate, test and improve it. Thank you for giving us room to work and helping with clear, respectful reports.
 
-[Download 0.2.6](https://github.com/mxhm11cr/WSM/releases/download/v0.2.6/WSM-Setup-0.2.6.exe) · [Getting started](#getting-started) · [Discord](https://discord.gg/xYSAg4SfAJ) · [Features](#features) · [Screenshots](#screenshots) · [Performance](#performance) · [How it works](#how-it-works) · [FAQ](#faq)
+[Download 0.2.7](https://github.com/mxhm11cr/WSM/releases/download/v0.2.7/WSM-Setup-0.2.7.exe) · [Getting started](#getting-started) · [Discord](https://discord.gg/xYSAg4SfAJ) · [Features](#features) · [Screenshots](#screenshots) · [Performance](#performance) · [How it works](#how-it-works) · [FAQ](#faq)
 
 ## See it running
 
@@ -53,6 +53,8 @@ https://github.com/user-attachments/assets/dc418428-faef-4d71-acfd-998a7267f0c0
 
 [Watch the full library video](assets/videos/library.mp4)
 
+For a detailed list of changes, see the [WSM 0.2.7 release notes](docs/RELEASE-0.2.7.md).
+
 ## Features
 
 - **Individual app windows** — macOS applications appear alongside Windows applications, with their own taskbar icons.
@@ -89,22 +91,35 @@ These allocations are configured in WSM Settings. Leave enough memory and CPU re
 
 ### Windows on ARM64
 
-`WSM-Setup-0.2.6.exe` also installs on Windows on ARM64, including Snapdragon PCs. WSM runs through Windows' x64 emulation, while the x86-64 macOS guest uses QEMU's TCG software CPU emulation. Setup, first boot and CPU-heavy apps can take several times longer than on an x64 PC using WHPX. Graphics-driver availability remains relevant, and the x86-64 guest retains its app-architecture limitations.
+`WSM-Setup-0.2.7.exe` also installs on Windows on ARM64, including Snapdragon PCs. WSM runs through Windows' x64 emulation, while the x86-64 macOS guest uses QEMU's TCG software CPU emulation. Setup, first boot and CPU-heavy apps can take several times longer than on an x64 PC using WHPX. Graphics-driver availability remains relevant, and the x86-64 guest retains its app-architecture limitations.
 
 The AMD/ARM support changes were developer-tested on an Intel PC; real AMD and ARM64 hardware coverage is still being expanded. Include a WSM diagnostic report when reporting a platform-specific failure.
 
 ### Installation
 
-1. Download [WSM-Setup-0.2.6.exe](https://github.com/mxhm11cr/WSM/releases/download/v0.2.6/WSM-Setup-0.2.6.exe).
+1. Download [WSM-Setup-0.2.7.exe](https://github.com/mxhm11cr/WSM/releases/download/v0.2.7/WSM-Setup-0.2.7.exe).
 2. Run the installer and choose where to install WSM.
 3. Open WSM and follow the setup wizard to prepare the macOS runtime.
 4. Add a supported app or choose a built-in app from the library, then launch it from WSM or its shortcut.
 
 The WSM package does not include a macOS disk image; setup downloads macOS from Apple. The first launch after a full shutdown takes longer than launching an app when the runtime is already running.
 
-Allow approximately **40–60 minutes for the complete initial setup on an SSD on a hardware-accelerated x64 PC**, including the macOS download and installation. This is an estimate: internet speed, storage, hardware and background load affect the total, and slower drives or ARM64 software emulation can take substantially longer. Setup identifies the drive type and warns before using a slow drive. An initial clean runtime uses around 20 GB after setup in development testing; downloads and installation need additional temporary space, and installed apps increase usage.
+Allow approximately **40–60 minutes for the complete initial macOS Tahoe (26) setup on an SSD on a hardware-accelerated x64 PC**, including the macOS download and installation. This is an estimate: internet speed, storage, hardware and background load affect the total, and slower drives or ARM64 software emulation can take substantially longer. Setup identifies the drive type and warns before using a slow drive. An initial clean runtime uses around 20 GB after setup in development testing; downloads and installation need additional temporary space, and installed apps increase usage.
 
 To update an existing installation, save your Mac documents, quit WSM from the system tray and run the new installer over the same WSM installation. Keep the existing runtime disk; an ordinary WSM update does not require downloading or installing macOS again.
+
+### Uninstalling
+
+Save your Mac documents, then uninstall WSM from **Settings > Apps > Installed apps** in Windows. The uninstaller:
+
+- stops the macOS runtime and closes WSM;
+- removes WSM's program files, its Start menu and Desktop shortcuts, the shortcut of every Mac app, taskbar pins of WSM and of Mac apps, its `.dmg`, `.pkg` and `.app` file associations and its startup entry;
+- removes what WSM keeps outside its folder: the copy of the runtime's SSH key in `%LOCALAPPDATA%\WSM`, and its streamed frame, update downloads and diagnostic reports in `%TEMP%`, as well as its logs and the WSM window's browser cache;
+- asks whether to delete the macOS runtime as well (macOS, the Mac apps in it, their documents and the downloaded installer). Choose **No** to keep it for a later installation in the same folder; a silent uninstall always keeps it.
+
+WSM installs no Windows service, scheduled task or driver, and writes only to your user account (`HKCU`). Windows Hypervisor Platform stays on; turn it off in **Turn Windows features on or off** if nothing else uses it.
+
+If you kept the runtime, it stays in the WSM folder (`%LOCALAPPDATA%\Programs\WSM` by default): `runtime` holds macOS and its settings, `cache` the downloads and tools. If you moved the runtime with **Choose storage location**, its disk and installer are in the folder named in `runtime\config\storage-path.txt`. Delete those folders to remove everything.
 
 ## Screenshots
 
@@ -137,7 +152,7 @@ The following 0.2.6 development measurements describe the tested rendering/input
 
 Frames are read when macOS presents them, avoiding the earlier wait across display refreshes. Keyboard polling is now 1 ms rather than 8 ms. New installs retain macOS animations; existing installations keep their current Reduce Motion preference. The lighter iOS Simulator device profile reached about 57% runtime idle CPU with a device open in development testing; idle CPU use outside that workload was unchanged.
 
-Initial setup on an SSD-equipped, hardware-accelerated x64 PC is estimated at **40–60 minutes in total**. For context, the following earlier **0.2.5 setup comparison on the same slower test PC** is retained; it is separate from the 0.2.6 input measurements:
+Initial macOS Tahoe (26) setup on an SSD-equipped, hardware-accelerated x64 PC is estimated at **40–60 minutes in total**. The experimental macOS 27 build is separate and can take several hours. For context, the following earlier **0.2.5 setup comparison on the same slower test PC** is retained; it is separate from the 0.2.6 input measurements:
 
 | Measurement | Before | 0.2.5 |
 | --- | --- | --- |
@@ -195,6 +210,34 @@ WSM exposes Windows drives inside macOS through `~/Windows`. An application may 
 
 The macOS runtime needs to start after a full shutdown. Opening an app while it is already running or resuming from idle is generally faster. An SSD is recommended.
 
+### What is the macOS password?
+
+WSM creates the macOS user `wsm` with a random password and signs in automatically. When a Mac app asks for an administrator password, open WSM's **Settings > Runtime password** and select **Show**; you can change it there too.
+
+### Does it run on Windows 10?
+
+Yes, Windows 10 21H2 or newer (and Windows 11), with Windows Hypervisor Platform turned on.
+
+### Windows Defender warns about WSM
+
+WSM's installer and programs are not code-signed yet, so SmartScreen and some antivirus products flag them as unknown. Download WSM only from this repository's Releases page.
+
+### My GPU is refused, or setup stops at 42 %
+
+macOS's GPU acceleration (reims-vgpu) needs a Vulkan 1.3 driver with a few features older integrated GPUs lack (Intel UHD 6xx, some Iris Xe drivers). WSM then switches to compatible graphics (VMware SVGA, no acceleration) by itself; Settings > Graphics shows which one is in use and switches back.
+
+### App windows stay black on AMD integrated graphics
+
+Ryzen integrated GPUs often get only 512 MB of dedicated memory, and the driver resets the GPU when macOS composites its first windows. WSM switches to compatible graphics after that happens twice. To keep GPU acceleration, raise the integrated GPU's memory in BIOS/UEFI (often **UMA Frame Buffer Size**, under AMD CBS > NBIO > GFX Configuration) to 2–4 GB, then select GPU acceleration again in Settings > Graphics.
+
+### Setup can't reach Apple or GitHub
+
+Setup downloads macOS from Apple (`swscan.apple.com`) and OpenCore from GitHub. On networks that block them, connect through a VPN, or select **Use an installer I already have…** in setup and pick a `macOS-…-offline-installer.img` that WSM downloaded before (on this or another PC).
+
+### Can I run other macOS versions?
+
+WSM installs macOS Tahoe (26). **macOS 27** is experimental: on a working Tahoe runtime with GPU acceleration, **Settings > macOS 27 > Build macOS 27** builds it next to 26 with [Liberator](https://github.com/nullmoth/liberator) (nullmoth, PolyForm Noncommercial 1.0.0; WSM downloads it from its official release and checks it). It needs about **100 GB free**, and building and installing it can take **several hours**, substantially longer than the ordinary Tahoe setup. Start it when the PC is not needed for demanding work so the CPU and storage load does not interrupt your work; leave the PC powered on and connected to the internet. Settings shows the build progress, and the process resumes from its saved stage after WSM closes or Windows restarts. After completion, macOS 27 starts by default. **Remove macOS 26** can then reclaim Tahoe's space; Recovery is retained for repairs. This experimental workflow has been fully tested on one NVIDIA-equipped PC.
+
 ## Roadmap
 
 - Continue improving input latency, scrolling, app loading and setup reliability.
@@ -206,6 +249,20 @@ The macOS runtime needs to start after a full shutdown. Opening an app while it 
 ## Building from source
 
 The native components use C++20, CMake, MSVC and WebView2. Extract the Microsoft.Web.WebView2 SDK into `third_party/webview2`, or configure `-DWSM_WEBVIEW2_DIR=<SDK directory>`. The Windows CI workflow documents a pinned SDK version and builds the native targets with selected headless tests. Release packaging additionally needs the prepared runtime binaries and firmware; CI does not prove that real macOS installation or app/device workflows work.
+
+What you need:
+
+- Visual Studio 2022 or later (or its Build Tools) with **Desktop development with C++** (MSVC v143 or later and a Windows 10/11 SDK);
+- CMake 3.25 or later;
+- the Microsoft.Web.WebView2 NuGet package, at the version `.github/workflows/ci.yml` pins, extracted into `third_party/webview2`.
+
+```powershell
+cmake -S . -B build/native -G "Visual Studio 17 2022" -A x64
+cmake --build build/native --config Release --parallel
+ctest --test-dir build/native -C Release --output-on-failure -E wsm_runtime_storage_tests
+```
+
+The tests use `%TEMP%`, so they run from any folder and drive. `wsm_runtime_storage_tests` makes junctions on other drives and is left out above. `scripts/build-reims-vgpu.ps1` builds the GPU runtime in `<WSM folder>\upstream\reims-vgpu` with the portable MSYS2 toolchain in `<WSM folder>\toolchains\msys64`; it takes the WSM folder from its own location, or from `%WSM_ROOT%`.
 
 ## Contributing, support and security
 

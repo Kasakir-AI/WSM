@@ -19,6 +19,8 @@ are excluded from the default source-code license unless separately stated.
 | EDK2 firmware | [tianocore/edk2](https://github.com/tianocore/edk2) | Multiple upstream notices; packaged firmware notices are supplied as `licenses/edk2-licenses.txt`. |
 | OpenCore | [acidanthera/OpenCorePkg](https://github.com/acidanthera/OpenCorePkg), acquired by runtime setup | Retains its upstream license and notices. It is not relicensed as WSM code. |
 
+| Liberator, downloaded on demand for the experimental macOS 27 build | [nullmoth/liberator](https://github.com/nullmoth/liberator); pinned release and SHA-256 values in [wsm27-build.sh](src/wsm-guest/macos27/wsm27-build.sh) | PolyForm Noncommercial 1.0.0; copyright and terms remain with nullmoth/upstream. Downloaded separately from its official release, not relicensed under WSM's Apache-2.0 license. |
+
 The reference revisions identify the inspected local upstream checkouts, not
 a claim that every earlier or later WSM installer contains exactly those builds.
 Release maintainers must record the actual upstream revisions and patches used.

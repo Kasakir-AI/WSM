@@ -1162,7 +1162,7 @@ void WindowStreamer::sync_host_window(GuestWin& g) {
             for (int i = 0; i < 100; ++i) {   // up to 5 s: a busy compositor makes it late
                 Sleep(50);
                 if (compositor_.set_window_identity(id, bundle.empty() ? "" : "WSM.App." + bundle,
-                                                    have_icon ? icon : "", have_icon ? relaunch : "",
+                                                    have_icon ? icon : "", relaunch,
                                                     owner.empty() ? bundle : owner)) break;
             }
         }).detach();
