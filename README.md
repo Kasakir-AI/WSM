@@ -279,3 +279,13 @@ Original WSM code and documentation are licensed under [Apache-2.0](LICENSE), un
 ## Acknowledgments
 
 WSM builds on work from QEMU, reims-vgpu, OpenCore, EDK2 and other upstream projects. macOS and related marks belong to Apple Inc.; Windows belongs to Microsoft Corporation. WSM is an independent project and is not affiliated with either company.
+
+
+## Star history
+
+<a href="https://gitstars.io/repo/github/mxhm11cr/WSM">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://gitstars.io/api/embed/gitstars.svg?provider=github&repo=mxhm11cr%2FWSM&theme=dark&range=90d&metric=stars">
+    <img alt="GitHub star history for mxhm11cr/WSM" src="https://gitstars.io/api/embed/gitstars.svg?provider=github&repo=mxhm11cr%2FWSM&theme=light&range=90d&metric=stars">
+  </picture>
+</a>
